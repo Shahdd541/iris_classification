@@ -1,0 +1,22 @@
+stages:
+  preprocess:
+    cmd: python src/preprocess.py
+    deps:
+      - src/preprocess.py
+      - data/raw/iris.csv
+    outs:
+      - data/processed
+
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - data/processed/train.csv
+    outs:
+      - models/model.pkl
+
+  tune:
+    cmd: python src/tune.py
+    deps:
+      - src/tune.py
+      - data/processed/train.csv
